@@ -3,7 +3,7 @@ os.system("cls")
 
 litros = int(input("Informe a quantidade de litros: "))
 while True:
-    combustivel = input("Informe qual o tipo de Combustível (A-Álcool ou G-Gasolina):").strip().upper()
+    combustivel = input("Informe qual o tipo de Combustível (A-Álcool ou G-Gasolina): ").strip().upper()
 
     if combustivel in ["A","G"]:
         break
@@ -11,28 +11,26 @@ while True:
 
 match combustivel:
     case "A":
-        alcool = 3.79
+        preco = 3.79
         if litros <= 25:
-            desconto = alcool * 0.10
-            valorFinal = alcool - desconto
+            desconto = 0.10
         else:
-            desconto = alcool * 0.20
-            valorFinal = alcool - desconto
-        
-        print(f'''
-Tipo de Combustível: {combustivel}
-Valor Total
-''')
+            desconto = 0.20
+
     case "G":
-        gasolina = 6.59
+        preco = 6.59
         if litros <= 25:
-            desconto = gasolina * 0.10
-            valorFinal = gasolina - desconto
+            desconto = 0.15
         else:
-            desconto = gasolina * 0.20
-            valorFinal = gasolina - desconto
-        
-        print(f'''
+            desconto = 0.30
+
+total = litros * preco
+valorFinal = total - (total * desconto)
+
+print(f'''
 Tipo de Combustível: {combustivel}
-Valor Total
+Litros: {litros}
+Preço por litro: R$ {preco:.2f}
+Valor sem desconto: R$ {total:.2f}
+Valor final com desconto: R$ {valorFinal:.2f}
 ''')
